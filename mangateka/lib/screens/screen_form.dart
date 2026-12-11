@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../models/movie.dart';
+import '../models/manga.dart';
 import '../validators.dart';
 
 class FormScreen extends StatefulWidget {
-  const FormScreen({super.key, this.movie});
+  const FormScreen({super.key, this.manga});
 
-  final Movie? movie;
+  final Manga? manga;
 
   @override
   State<FormScreen> createState() => _FormScreenState();
@@ -15,10 +15,12 @@ class FormScreen extends StatefulWidget {
 class _FormScreenState extends State<FormScreen> {
   static const _genres = [
     'Akcija',
-    'Animirani',
-    'Drama',
+    'Avantura',
+    'Fantazija',
     'Komedija',
-    'Znanstvena fantastika',
+    'Misterij',
+    'Romantika',
+    'Sport',
   ];
 
   final _formKey = GlobalKey<FormState>();
@@ -26,26 +28,26 @@ class _FormScreenState extends State<FormScreen> {
   final _yearController = TextEditingController();
   final _yearFocus = FocusNode();
 
-  MovieType _type = MovieType.movie;
-  String _genre = 'Drama';
+  MangaStatus _status = MangaStatus.ongoing;
+  String _genre = 'Akcija';
   double _rating = 5;
-  bool _watched = false;
+  bool _read = false;
   bool _favorite = false;
 
-  bool get _isEditing => widget.movie != null;
+  bool get _isEditing => widget.manga != null;
 
   @override
   void initState() {
     super.initState();
-    final movie = widget.movie;
-    if (movie != null) {
-      _titleController.text = movie.title;
-      _yearController.text = '${movie.year}';
-      _type = movie.type;
-      _genre = movie.genre;
-      _rating = movie.rating;
-      _watched = movie.watched;
-      _favorite = movie.favorite;
+    final manga = widget.manga;
+    if (manga != null) {
+      _titleController.text = manga.title;
+      _yearController.text = '${manga.year}';
+      _status = manga.status;
+      _genre = manga.genre;
+      _rating = manga.rating;
+      _read = manga.read;
+      _favorite = manga.favorite;
     }
   }
 
@@ -60,10 +62,10 @@ class _FormScreenState extends State<FormScreen> {
   void _clear() {
     _formKey.currentState?.reset();
     setState(() {
-      _type = MovieType.movie;
-      _genre = 'Drama';
+      _status = MangaStatus.ongoing;
+      _genre = 'Akcija';
       _rating = 5;
-      _watched = false;
+      _read = false;
       _favorite = false;
     });
   }
@@ -72,23 +74,23 @@ class _FormScreenState extends State<FormScreen> {
     if (!_formKey.currentState!.validate()) {
       return;
     }
-    final movie = Movie(
-      id: widget.movie?.id ?? DateTime.now().microsecondsSinceEpoch,
+    final manga = Manga(
+      id: widget.manga?.id ?? DateTime.now().microsecondsSinceEpoch,
       title: _titleController.text.trim(),
       year: int.parse(_yearController.text.trim()),
-      type: _type,
+      status: _status,
       genre: _genre,
       rating: _rating,
-      watched: _watched,
+      read: _read,
       favorite: _favorite,
     );
-    Navigator.pop(context, movie);
+    Navigator.pop(context, manga);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(_isEditing ? 'Uredi film' : 'Novi film')),
+      appBar: AppBar(title: Text(_isEditing ? 'Uredi mangu' : 'Nova manga')),
       body: Form(
         key: _formKey,
         autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -115,30 +117,30 @@ class _FormScreenState extends State<FormScreen> {
                 validator: validateYear,
                 onFieldSubmitted: (_) => _save(),
                 decoration: InputDecoration(
-                  labelText: 'Godina',
+                  labelText: 'Godina izlaska',
                   helperText: 'Od $minYear do $maxYear',
                   border: const OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 12),
-              RadioGroup<MovieType>(
-                groupValue: _type,
+              RadioGroup<MangaStatus>(
+                groupValue: _status,
                 onChanged: (value) {
                   if (value != null) {
                     setState(() {
-                      _type = value;
+                      _status = value;
                     });
                   }
                 },
                 child: const Column(
                   children: [
-                    RadioListTile<MovieType>(
-                      value: MovieType.movie,
-                      title: Text('Film'),
+                    RadioListTile<MangaStatus>(
+                      value: MangaStatus.ongoing,
+                      title: Text('U tijeku'),
                     ),
-                    RadioListTile<MovieType>(
-                      value: MovieType.series,
-                      title: Text('Serija'),
+                    RadioListTile<MangaStatus>(
+                      value: MangaStatus.completed,
+                      title: Text('Završena'),
                     ),
                   ],
                 ),
@@ -177,11 +179,11 @@ class _FormScreenState extends State<FormScreen> {
                 },
               ),
               CheckboxListTile(
-                title: const Text('Pogledano'),
-                value: _watched,
+                title: const Text('Pročitano'),
+                value: _read,
                 onChanged: (value) {
                   setState(() {
-                    _watched = value ?? false;
+                    _read = value ?? false;
                   });
                 },
               ),

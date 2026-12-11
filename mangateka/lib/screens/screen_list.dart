@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../models/movie.dart';
-import '../widgets/movie_tile.dart';
+import '../models/manga.dart';
+import '../widgets/manga_tile.dart';
 import 'screen_form.dart';
 
 class ListScreen extends StatefulWidget {
@@ -12,71 +12,71 @@ class ListScreen extends StatefulWidget {
 }
 
 class _ListScreenState extends State<ListScreen> {
-  final List<Movie> _movies = [
-    Movie(
+  final List<Manga> _mangaList = [
+    Manga(
       id: 1,
-      title: 'Interstellar',
-      year: 2014,
-      type: MovieType.movie,
-      genre: 'Znanstvena fantastika',
-      rating: 9,
+      title: 'One Piece',
+      year: 1997,
+      status: MangaStatus.ongoing,
+      genre: 'Avantura',
+      rating: 10,
     ),
-    Movie(
+    Manga(
       id: 2,
-      title: 'Shrek',
-      year: 2001,
-      type: MovieType.movie,
-      genre: 'Animirani',
-      rating: 8,
-      watched: true,
+      title: 'Naruto',
+      year: 1999,
+      status: MangaStatus.completed,
+      genre: 'Akcija',
+      rating: 9,
+      read: true,
       favorite: true,
     ),
-    Movie(
+    Manga(
       id: 3,
-      title: 'Breaking Bad',
-      year: 2008,
-      type: MovieType.series,
-      genre: 'Drama',
-      rating: 10,
+      title: 'Death Note',
+      year: 2003,
+      status: MangaStatus.completed,
+      genre: 'Misterij',
+      rating: 9,
     ),
   ];
 
   String _query = '';
 
-  Future<void> _openForm({Movie? movie}) async {
-    final result = await Navigator.push<Movie>(
+  Future<void> _openForm({Manga? manga}) async {
+    final result = await Navigator.push<Manga>(
       context,
-      MaterialPageRoute(builder: (context) => FormScreen(movie: movie)),
+      MaterialPageRoute(builder: (context) => FormScreen(manga: manga)),
     );
     if (result == null || !mounted) {
       return;
     }
     setState(() {
-      final index = _movies.indexWhere((m) => m.id == result.id);
+      final index = _mangaList.indexWhere((m) => m.id == result.id);
       if (index == -1) {
-        _movies.add(result);
+        _mangaList.add(result);
       } else {
-        _movies[index] = result;
+        _mangaList[index] = result;
       }
     });
   }
 
-  void _delete(Movie movie) {
-    final index = _movies.indexOf(movie);
+  void _delete(Manga manga) {
+    final index = _mangaList.indexOf(manga);
     setState(() {
-      _movies.remove(movie);
+      _mangaList.remove(manga);
     });
     final messenger = ScaffoldMessenger.of(context);
     messenger.hideCurrentSnackBar();
     messenger.showSnackBar(
       SnackBar(
-        content: Text('Obrisano: ${movie.title}'),
+        content: Text('Obrisano: ${manga.title}'),
         persist: false,
         action: SnackBarAction(
           label: 'Poništi',
           onPressed: () {
             setState(() {
-              _movies.insert(index.clamp(0, _movies.length), movie);
+              _mangaList.insert(index.clamp(0, _mangaList.length), manga);
             });
           },
         ),
@@ -86,18 +86,18 @@ class _ListScreenState extends State<ListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final found = _movies
+    final found = _mangaList
         .where(
-          (movie) => movie.title.toLowerCase().contains(_query.toLowerCase()),
+          (manga) => manga.title.toLowerCase().contains(_query.toLowerCase()),
         )
         .toList();
-    final watchedCount = _movies.where((movie) => movie.watched).length;
+    final readCount = _mangaList.where((manga) => manga.read).length;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Filmoteka')),
+      appBar: AppBar(title: const Text('Mangateka')),
       floatingActionButton: FloatingActionButton(
         onPressed: _openForm,
-        tooltip: 'Novi film',
+        tooltip: 'Nova manga',
         child: const Icon(Icons.add),
       ),
       body: Column(
@@ -118,7 +118,7 @@ class _ListScreenState extends State<ListScreen> {
             ),
           ),
           Text(
-            'Pogledano: $watchedCount / ${_movies.length}',
+            'Pročitano: $readCount / ${_mangaList.length}',
             style: Theme.of(context).textTheme.titleMedium,
           ),
           if (_query.isNotEmpty) Text('Pronađeno: ${found.length}'),
@@ -130,13 +130,13 @@ class _ListScreenState extends State<ListScreen> {
           const SizedBox(height: 8),
           Expanded(
             child: found.isEmpty
-                ? const Center(child: Text('Nema filmova'))
+                ? const Center(child: Text('Nema mangi'))
                 : ListView(
                     padding: const EdgeInsets.only(bottom: 80),
                     children: [
-                      for (final movie in found)
+                      for (final manga in found)
                         Dismissible(
-                          key: ValueKey(movie.id),
+                          key: ValueKey(manga.id),
                           direction: DismissDirection.endToStart,
                           background: Container(
                             color: Colors.red,
@@ -147,20 +147,20 @@ class _ListScreenState extends State<ListScreen> {
                               color: Colors.white,
                             ),
                           ),
-                          onDismissed: (_) => _delete(movie),
-                          child: MovieTile(
-                            movie: movie,
-                            onWatchedChanged: (value) {
+                          onDismissed: (_) => _delete(manga),
+                          child: MangaTile(
+                            manga: manga,
+                            onReadChanged: (value) {
                               setState(() {
-                                movie.watched = value;
+                                manga.read = value;
                               });
                             },
                             onFavoriteToggled: () {
                               setState(() {
-                                movie.favorite = !movie.favorite;
+                                manga.favorite = !manga.favorite;
                               });
                             },
-                            onEdit: () => _openForm(movie: movie),
+                            onEdit: () => _openForm(manga: manga),
                           ),
                         ),
                     ],

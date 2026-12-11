@@ -1,11 +1,11 @@
 {
-    "name": "filmoteka",
-    "short_name": "filmoteka",
+    "name": "Mangateka",
+    "short_name": "Mangateka",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Vođenje popisa popularnih mangi.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

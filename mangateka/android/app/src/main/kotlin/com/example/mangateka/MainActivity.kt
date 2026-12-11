@@ -1,4 +1,4 @@
-package com.example.filmoteka
+package com.example.mangateka
 
 import io.flutter.embedding.android.FlutterActivity
 

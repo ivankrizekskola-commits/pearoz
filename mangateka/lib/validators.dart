@@ -1,4 +1,5 @@
-const int minYear = 1888;
+
+const int minYear = 1814;
 
 int get maxYear => DateTime.now().year + 5;
 

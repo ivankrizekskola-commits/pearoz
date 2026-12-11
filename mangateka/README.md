@@ -1,13 +1,13 @@
-# Filmoteka
+# Mangateka
 
-Mobilna aplikacija za vođenje osobnog popisa filmova i serija. Korisnik sam dodaje naslove, označava što je pogledao, bira favorite, uređuje podatke i briše stavke. Na glavnom ekranu prikazuje se broj pogledanih naslova (npr. „Pogledano: 1 / 3”) i polje za pretraživanje po naslovu.
+Mobilna aplikacija za vođenje osobnog popisa popularnih mangi. Korisnik sam dodaje naslove, označava što je pročitao, bira favorite, uređuje podatke i briše stavke. Na glavnom ekranu prikazuje se broj pročitanih naslova (npr. „Pročitano: 1 / 3”) i polje za pretraživanje po naslovu.
 
 ## Mogućnosti
 
-- Dodavanje filma ili serije preko obrasca (gumb **+**)
-- Obrazac s naslovom, godinom, vrstom (radio-gumbi), žanrom (`DropdownButton`), ocjenom (`Slider`), oznakom „Pogledano” (`Checkbox`) i „Favorit” (`Switch`)
-- Provjera unosa: naslov je obavezan (2–100 znakova), godina mora biti cijeli broj između 1888 i tekuće godine + 5
-- Označavanje pogledanih naslova kvačicom u popisu
+- Dodavanje mange preko obrasca (gumb **+**)
+- Obrazac s naslovom, godinom izlaska, statusom „U tijeku” / „Završena” (radio-gumbi), žanrom (`DropdownButton`), ocjenom (`Slider`), oznakom „Pročitano” (`Checkbox`) i „Favorit” (`Switch`)
+- Provjera unosa: naslov je obavezan (2–100 znakova), godina mora biti cijeli broj između 1814 (Hokusai Manga) i tekuće godine + 5
+- Označavanje pročitanih naslova kvačicom u popisu
 - Pretraživanje popisa po naslovu
 - Brisanje povlačenjem uz mogućnost poništavanja (**Poništi** u SnackBaru)
 
@@ -15,7 +15,7 @@ Mobilna aplikacija za vođenje osobnog popisa filmova i serija. Korisnik sam dod
 
 | Gesta | Radnja |
 | --- | --- |
-| Dodir kvačice | Označava naslov kao pogledan / nepogledan |
+| Dodir kvačice | Označava naslov kao pročitan / nepročitan |
 | Dugi dodir na stavci | Otvara obrazac za uređivanje stavke |
 | Dvostruki dodir na stavci | Dodaje ili uklanja naslov iz favorita |
 | Povlačenje stavke ulijevo | Briše stavku (moguće poništiti) |
@@ -26,12 +26,12 @@ Mobilna aplikacija za vođenje osobnog popisa filmova i serija. Korisnik sam dod
 lib/
 ├── main.dart                  Ulazna točka i MaterialApp
 ├── models/
-│   └── movie.dart             Klasa Movie i enum MovieType
+│   └── manga.dart             Klasa Manga i enum MangaStatus
 ├── screens/
 │   ├── screen_list.dart       Glavni ekran s popisom i stanjem (ListScreen)
 │   └── screen_form.dart       Obrazac za novu stavku i uređivanje (FormScreen)
 ├── widgets/
-│   └── movie_tile.dart        Prikaz jedne stavke (MovieTile)
+│   └── manga_tile.dart        Prikaz jedne stavke (MangaTile)
 └── validators.dart            Funkcije za provjeru unosa
 ```
 

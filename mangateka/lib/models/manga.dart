@@ -1,26 +1,27 @@
-enum MovieType { movie, series }
+enum MangaStatus { ongoing, completed }
 
-class Movie {
-  Movie({
+class Manga {
+  Manga({
     required this.id,
     required this.title,
     required this.year,
-    required this.type,
+    required this.status,
     required this.genre,
     required this.rating,
-    this.watched = false,
+    this.read = false,
     this.favorite = false,
   });
 
   final int id;
   final String title;
   final int year;
-  final MovieType type;
+  final MangaStatus status;
   final String genre;
   final double rating;
 
-  bool watched;
+  bool read;
   bool favorite;
 
-  String get typeLabel => type == MovieType.movie ? 'Film' : 'Serija';
+  String get statusLabel =>
+      status == MangaStatus.ongoing ? 'U tijeku' : 'Završena';
 }

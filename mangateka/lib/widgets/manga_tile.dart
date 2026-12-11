@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 
-import '../models/movie.dart';
+import '../models/manga.dart';
 
-class MovieTile extends StatelessWidget {
-  const MovieTile({
+class MangaTile extends StatelessWidget {
+  const MangaTile({
     super.key,
-    required this.movie,
-    required this.onWatchedChanged,
+    required this.manga,
+    required this.onReadChanged,
     required this.onFavoriteToggled,
     required this.onEdit,
   });
 
-  final Movie movie;
-  final ValueChanged<bool> onWatchedChanged;
+  final Manga manga;
+  final ValueChanged<bool> onReadChanged;
   final VoidCallback onFavoriteToggled;
   final VoidCallback onEdit;
 
@@ -23,8 +23,8 @@ class MovieTile extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(left: 8),
           child: Checkbox(
-            value: movie.watched,
-            onChanged: (value) => onWatchedChanged(value ?? false),
+            value: manga.read,
+            onChanged: (value) => onReadChanged(value ?? false),
           ),
         ),
         Expanded(
@@ -33,19 +33,17 @@ class MovieTile extends StatelessWidget {
             onDoubleTap: onFavoriteToggled,
             child: ListTile(
               title: Text(
-                movie.title,
+                manga.title,
                 style: TextStyle(
-                  decoration: movie.watched
-                      ? TextDecoration.lineThrough
-                      : null,
+                  decoration: manga.read ? TextDecoration.lineThrough : null,
                 ),
               ),
               subtitle: Text(
-                '${movie.typeLabel}, ${movie.year}, ${movie.genre}, '
-                'ocjena ${movie.rating.round()}',
+                '${manga.statusLabel}, ${manga.year}, ${manga.genre}, '
+                'ocjena ${manga.rating.round()}',
               ),
               trailing: Icon(
-                movie.favorite ? Icons.favorite : Icons.favorite_border,
+                manga.favorite ? Icons.favorite : Icons.favorite_border,
                 color: Colors.red,
               ),
             ),
