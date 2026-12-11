@@ -19,7 +19,7 @@ class _ListScreenState extends State<ListScreen> {
       year: 1997,
       status: MangaStatus.ongoing,
       genre: 'Avantura',
-      rating: 10,
+      rating: 1,
     ),
     Manga(
       id: 2,
